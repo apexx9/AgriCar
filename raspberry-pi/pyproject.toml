@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agricar-robot-server"
+version = "1.0.0"
+description = "AgriCar Raspberry Pi server: ESP32-CAM video, pest/disease detection and motor control"
+requires-python = ">=3.11"
+dependencies = [
+  "aiohttp>=3.9",
+  "PyYAML>=6.0",
+  "numpy>=1.24",
+  "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+gpio = ["gpiozero>=2.0"]
+tflite = ["tflite-runtime>=2.14"]
+yolo = ["ultralytics>=8.2"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+agricar-server = "robot_server.__main__:main"
+
+[tool.setuptools]
+packages = ["robot_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

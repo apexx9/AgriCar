@@ -1,0 +1,18 @@
+[Unit]
+Description=AgriCar robot server (video, ML, motors)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/AgriCar/raspberry-pi
+ExecStart=/home/pi/AgriCar/raspberry-pi/.venv/bin/python -m robot_server --config config.yaml
+Restart=always
+RestartSec=2
+# Restart quickly after a crash. A clean exit releases the GPIO pins (motors off);
+# for hard-kill safety, add a hardware watchdog or pull-down resistors on the EN pins.
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

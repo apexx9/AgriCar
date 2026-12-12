@@ -1,0 +1,56 @@
+# Copy to config.yaml and edit. Every key is optional; defaults are shown.
+
+server:
+  host: 0.0.0.0
+  port: 5000            # the app connects to ws://<pi-ip>:5000/ws
+  robot_name: AgriCar
+
+camera:
+  # MJPEG stream served by the ESP32-CAM firmware in esp32/
+  url: http://192.168.1.60:81/stream
+  reconnect_delay_s: 1.0
+  read_timeout_s: 5.0
+
+stream:
+  overlay: true         # draw detection boxes onto the video sent to the app
+  jpeg_quality: 75      # only used when the overlay re-encodes a frame
+  max_fps: 30           # cap per app client
+
+detector:
+  # none | tflite | yolo
+  #   tflite: a .tflite classifier (e.g. PlantVillage disease model) or an
+  #           SSD-style detector (4 outputs); detected automatically
+  #   yolo:   Ultralytics model (.pt, .onnx or an exported _ncnn_model folder)
+  backend: none
+  model: models/model.tflite
+  labels: models/labels.txt
+  threshold: 0.5
+  max_fps: 10           # inference rate; the video never waits for the model
+  threads: 4
+  # Labels are mapped to a category by keyword (case-insensitive).
+  categories:
+    healthy: [healthy]
+    pest: [aphid, beetle, caterpillar, mite, whitefly, worm, locust, grasshopper, bug, pest, armyworm]
+    disease: [blight, rust, spot, mildew, rot, mosaic, virus, scab, wilt, mold, disease, curl, bacterial]
+
+motors:
+  # gpiozero driver for an L298N / TB6612 style dual H-bridge.
+  # Wire the two left wheels to channel A and the two right wheels to channel B.
+  driver: gpio          # gpio | mock
+  left:  {forward: 17, backward: 27, enable: 12}
+  right: {forward: 23, backward: 24, enable: 13}
+  invert_left: false
+  invert_right: false
+  max_speed: 0.8        # 0..1, caps PWM duty
+  max_accel: 4.0        # max change in speed per second (smooths jerks)
+  watchdog_s: 0.5       # stop if no drive command arrives for this long
+
+autonomous:
+  # AUTONOMOUS mode: crawl forward slowly and pause when something is found.
+  crawl_speed: 0.25
+  pause_on_detection_s: 3.0
+  pause_categories: [pest, disease]
+
+recording:
+  directory: recordings
+  fps: 15

@@ -1,0 +1,14 @@
+# Core (Raspberry Pi OS Bookworm, Python 3.11+)
+aiohttp>=3.9
+PyYAML>=6.0
+numpy>=1.24
+opencv-python-headless>=4.8
+gpiozero>=2.0        # preinstalled on Raspberry Pi OS; uses lgpio on Pi 5
+
+# Pick ONE detector runtime (or none):
+# tflite-runtime>=2.14    # detector.backend: tflite
+# ai-edge-litert          # newer name for the TFLite runtime
+# ultralytics>=8.2        # detector.backend: yolo (Pi 5 recommended)
+
+# Dev
+# pytest>=8

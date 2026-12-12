@@ -1,0 +1,23 @@
+# Each module also has its own ignores (see mobile/.gitignore)
+
+# OS / editors
+.DS_Store
+Thumbs.db
+
+# Node (mobile/)
+node_modules/
+
+# ESP32: Wi-Fi credentials and build output
+esp32/**/secrets.h
+esp32/.pio/
+
+# Raspberry Pi server
+raspberry-pi/.venv/
+raspberry-pi/config.yaml
+raspberry-pi/recordings/
+raspberry-pi/models/*
+!raspberry-pi/models/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
